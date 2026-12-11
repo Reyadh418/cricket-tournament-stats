@@ -38,7 +38,7 @@ Now, replace the hardcoded specimen record with variables and user input.
 
 ---
 
-## Version 3 (V3) - Due: Lab 6      (Done)
+## Version 3 (V3) - Due: Lab 6      (Done)(Submitted)
 **Goal: Modularization (Building Functions)**
 
 You need to break your V2 code into at least five separate functions. Your `main()` should start looking like an outline, calling these functions instead of doing the heavy lifting.
@@ -53,7 +53,7 @@ You need to break your V2 code into at least five separate functions. Your `main
 
 ---
 
-## Version 4 (V4) - Due: Lab 12
+## Version 4 (V4) - Due: Lab 12     (Done)(Submitted)
 **Goal: Interactivity, Validation, and Domain Rules**
 
 This turns your linear program into an interactive application that runs continuously.
