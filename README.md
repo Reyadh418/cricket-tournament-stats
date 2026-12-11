@@ -14,6 +14,7 @@ A command-line tournament statistics management system designed to track cricket
 | Name | ID | Status |
 | :--- | :--- | :--- |
 | MD REYAD HASAN | 2633449 | Working |
+| MAHMUDUL HASAN | 2632565 | Working |
 | IFTEDAR RAHMAN AFIF | 2621942 | Dropped |
 | MD AHONAF TAZWAR | 2621754 | Dropped |
 | MAHIM AHMED | 2631589 | Dropped |
