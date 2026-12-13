@@ -1,11 +1,21 @@
-#include <stdio.h>
+#include<stdio.h>
+#include<string.h>
+#define MAX_PLAYER 100
+#define NAME_LEN 50
 
 void print_banner(void);
 void print_line(void);
 int print_menu(void);
-double calc_average(int runs, int times_out);
-double calc_strike_rate(int runs, int balls_faced);
-void display_player_stats(int player_id, char name, int innings, int runs, int times_out, int balls_faced, double batting_average, double strike_rate);
+double calculate_average(int runs, int times_out);
+double calculate_strike_rate(int runs, int balls_faced);
+void display_player_stats(int player_id, const char name[], int innings, int runs, int times_out, int balls_faced, double batting_average, double strike_rate);
+
+void add_player(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int *player_count);
+void show_averages(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int player_count);
+void show_strike_rates(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int player_count);
+void show_metrics(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int player_count, int mode);
+void search_player(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int player_count);
+void find_player(int search_id, int ids[], int count, int *found_index);
 
 int main(void)
 {
