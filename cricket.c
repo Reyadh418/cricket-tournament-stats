@@ -24,6 +24,7 @@ int main(void)
     char name = '-';
     int has_record = 0;
     int choice = 0;
+    int demo_variable;
 
     print_banner();
 
