@@ -100,25 +100,43 @@ You will now store *many* players using parallel arrays and make the menu fully 
 ---
 
 ## Version 6 (V6) - Due: After Lab 21
-**Goal: Structs and Recursion**
+**Goal: Structs, Recursion, Bowling Stats & Expanded Leaderboards**
 
-This is a structural refactoring phase. The program does exactly the same thing as V5, but the code is much cleaner.
+This phase refactors V5's parallel arrays into a unified `Player` struct, adds recursion, and expands the system to track **bowlers** alongside **batsmen** with multiple Top 5 rankings.
 
-*   **The Struct Refactor:** Replace your 6 messy parallel arrays with one clean blueprint.
+*   **The Struct Refactor (Unified `Player`):** Replace the parallel arrays with a single `Player` struct that supports batsmen, bowlers, and all-rounders:
     ```c
     typedef struct {
         int id;
         char name[50];
+        // Batting stats
         int innings;
         int runs;
         int times_out;
         int balls_faced;
+        // Bowling stats
+        int bowling_innings;
+        int wickets;
+        int runs_conceded;
+        int balls_bowled;
     } Player;
     
     // In main:
     Player team[MAX_PLAYERS];
     ```
-    *Update all your functions to accept `Player` arrays or individual `Player` objects.*
+    *Update all functions to accept `Player` arrays or individual `Player` objects. Note: Adding bowling fields updates the `stats.txt` file format for Save & Load.*
+*   **Bowler Statistics & Economy Rate:**
+    *   Track `bowling_innings`, `wickets`, `runs_conceded`, and `balls_bowled` (stored as an integer to avoid decimal-over bugs like `4.3` overs = `27` balls).
+    *   Compute **Economy Rate**: `(runs_conceded * 6.0) / balls_bowled`.
+    *   Handle division by zero (`balls_bowled == 0`) by displaying `Undefined` / `N/A`.
+*   **Expanded Top 5 Leaderboards:**
+    *   **Top 5 Batsmen** by:
+        1. Batting Average (descending; exclude `times_out == 0`)
+        2. Strike Rate (descending; exclude `balls_faced == 0`)
+        3. Total Runs (descending)
+    *   **Top 5 Bowlers** by:
+        1. Number of Wickets Taken (descending; exclude `bowling_innings == 0`)
+        2. Economy Rate (ascending — lowest is best; exclude `balls_bowled == 0`)
 *   **The Recursion Requirement:** Write a function to find the highest score recursively.
     *   *Hint:* The function takes the `team` array and an `index`. 
     *   *Base case:* If `index` reaches `player_count - 1`, return that player's runs.
