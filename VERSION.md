@@ -129,6 +129,11 @@ This phase refactors V5's parallel arrays into a unified `Player` struct, adds r
     *   Write a self-documenting header line at the top of `stats.txt` (`ID|Name|Innings|Runs|TimesOut|BallsFaced|BowlInn|Wickets|RunsConceded|BallsBowled`).
     *   Update `load_data` to read line-by-line with `fgets` + `sscanf`, skipping the header/blank lines.
     *   Support V5 backward compatibility: if `sscanf` parses 6 fields instead of 10, load batting stats and default bowling fields to `0`.
+*   **Login & Dynamic User Data File System:**
+    *   **Pre-Menu Auth Screen:** On startup, prompt the user to `1. Login`, `2. Register`, or `3. Exit`.
+    *   **Credentials Storage (`users.txt`):** Store `user_id|password_hash` using a simple deterministic hash (e.g., `djb2` `unsigned long` hash) so passwords are not stored in plain text. Validate `user_id` to allow only alphanumeric characters, `_`, and `-` (preventing invalid filenames/path issues) and reject duplicate `user_id`s on registration.
+    *   **Dynamic Per-User File (`stats_<userid>.txt`):** Build `stats_<userid>.txt` dynamically via `snprintf` after login/registration and pass it to `load_data` and `save_data`. If `stats_<userid>.txt` does not exist yet (new registration, deleted file, or `users.txt` moved to another device), automatically create it with the header line and start with `0` players.
+    *   **Logout / Switch User:** Include a main-menu option to log out, reset in-memory `player_count = 0`, and return to the auth screen to log in as another user.
 *   **Bowler Statistics & Economy Rate:**
     *   Track `bowling_innings`, `wickets`, `runs_conceded`, and `balls_bowled` (stored as an integer to avoid decimal-over bugs like `4.3` overs = `27` balls).
     *   Compute **Economy Rate**: `(runs_conceded * 6.0) / balls_bowled`.
