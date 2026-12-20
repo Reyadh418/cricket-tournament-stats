@@ -137,6 +137,9 @@ This phase refactors V5's parallel arrays into a unified `Player` struct, adds r
     *   **Top 5 Bowlers** by:
         1. Number of Wickets Taken (descending; exclude `bowling_innings == 0`)
         2. Economy Rate (ascending — lowest is best; exclude `balls_bowled == 0`)
+*   **Paginated Full Player List (with Inline Search):**
+    *   Display a compact, single-line-per-player roster covering batsmen, bowlers, and all-rounders (`ID`, truncated `Name`, `Role`, `Runs`, `Avg`, `Wkts`, `Econ`) using fixed-width formatting to avoid line wrapping.
+    *   Paginate output (`PAGE_SIZE = 10`) with interactive controls (`[N] Next`, `[P] Prev`, `[S] Search` reusing `search_player`, `[0] Back`) so large rosters don't flood the terminal.
 *   **The Recursion Requirement:** Write a function to find the highest score recursively.
     *   *Hint:* The function takes the `team` array and an `index`. 
     *   *Base case:* If `index` reaches `player_count - 1`, return that player's runs.
