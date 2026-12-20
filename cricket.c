@@ -367,6 +367,26 @@ void display_search_results(int ids[], char names[][NAME_LEN], int innings[], in
         return;
     }
 
+    int sorted_matches[MAX_PLAYER];
+    for (int i = 0; i < match_count; i++)
+    {
+        sorted_matches[i] = matches[i];
+    }
+
+    /* Sort matched indices by Player ID ascending (small to big) */
+    for (int i = 0; i < match_count - 1; i++)
+    {
+        for (int j = 0; j < match_count - 1 - i; j++)
+        {
+            if (ids[sorted_matches[j]] > ids[sorted_matches[j + 1]])
+            {
+                int temp = sorted_matches[j];
+                sorted_matches[j] = sorted_matches[j + 1];
+                sorted_matches[j + 1] = temp;
+            }
+        }
+    }
+
     if (match_count == 1)
     {
         printf("\n--- Player Found ---\n");
@@ -383,7 +403,7 @@ void display_search_results(int ids[], char names[][NAME_LEN], int innings[], in
 
     for (int k = 0; k < match_count; k++)
     {
-        int idx = matches[k];
+        int idx = sorted_matches[k];
         double avg = calculate_average(runs[idx], times_out[idx]);
         double sr = calculate_strike_rate(runs[idx], balls_faced[idx]);
 
