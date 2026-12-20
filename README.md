@@ -21,31 +21,43 @@ A command-line tournament statistics management system designed to track cricket
 
 ---
 
-## 📋 Data Structure (`Record`)
+## 📋 Data Structure (`Player` Struct — Version 6)
 
-Each player entry consists of the following attributes:
+Each player entry in `Player team[MAX_PLAYERS]` unifies batting and bowling attributes (supporting batsmen, bowlers, and all-rounders):
 
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| **Player ID** | `int` | Unique identifier for the player |
-| **Name** | `string` | Full name of the player |
-| **Innings** | `int` | Number of innings batted |
-| **Runs** | `int` | Total runs scored |
-| **Times Out** | `int` | Total dismissals |
-| **Balls Faced** | `int` | Total deliveries faced |
+| Field | Type | Category | Description |
+| :--- | :--- | :--- | :--- |
+| **Player ID** | `int` | Identity | Unique positive identifier for the player |
+| **Name** | `char[50]` | Identity | Full name of the player |
+| **Innings** | `int` | Batting | Number of innings batted |
+| **Runs** | `int` | Batting | Total runs scored |
+| **Times Out** | `int` | Batting | Total dismissals |
+| **Balls Faced** | `int` | Batting | Total deliveries faced |
+| **Bowling Innings** | `int` | Bowling | Number of innings bowled |
+| **Wickets** | `int` | Bowling | Total wickets taken |
+| **Runs Conceded** | `int` | Bowling | Total runs given while bowling |
+| **Balls Bowled** | `int` | Bowling | Total legal deliveries bowled |
 
 ---
 
-## 🎯 Features & Menu Options
+## 🎯 Features & Menu Options (Version 6 Plan)
 
-The application provides an interactive menu with the following operations:
+### Authentication & Dynamic Per-User Persistence
+- **Login & Registration (`users.txt`)** — Authenticate with a validated `user_id` (`[A-Za-z0-9_-]`) and `djb2`-hashed password.
+- **Dynamic User Data Files (`stats_<userid>.txt`)** — Automatically creates (with a self-documenting 10-column header line) and loads the active user's dedicated `.txt` file, isolating multiple users on the same device while remaining backward-compatible with 6-column Version 5 records.
+- **Logout / Switch User** — Save the active session, clear in-memory records, and switch accounts without restarting the program.
 
-1. **Add a Performance** — Input or update player match performances and statistics.
-2. **Batting Averages** — Display batting averages across all players.
-3. **Strike Rates** — Calculate and display batting strike rates.
-4. **Search by Player** — Look up player records by ID or name.
-5. **Top Five by Average** — Rank and display the top 5 batsmen sorted by batting average.
-6. **Save & Load** — Persist player records to disk and reload them between sessions.
+### Tournament Menu Operations
+1. **Add a Performance** — Input and validate player batting and bowling match statistics into a unified `Player` struct.
+2. **Batting Metrics** — Display batting averages and strike rates across players.
+3. **Bowling Metrics** — Display overs bowled (`balls / 6 . balls % 6`), wickets, runs conceded, and economy rates.
+4. **Full Player Roster (Paginated)** — Browse all batters, bowlers, and all-rounders `10` per page (`[N]` Next, `[P]` Prev, `[S]` Inline Search, `[0]` Back) using fixed-width single-line formatting.
+5. **Search by Player** — Look up full player cards by ID or name using pointer output parameters (`int *found_index`).
+6. **Expanded Top Five Leaderboards** — Rank eligible players on a non-destructive copy by:
+   - **Batsmen:** Batting Average, Strike Rate, or Total Runs (descending)
+   - **Bowlers:** Wickets Taken (descending) or Economy Rate (ascending — lowest first)
+7. **Highest Individual Score (Recursive)** — Find the highest run total across the roster recursively.
+8. **Save & Load** — Persist or reload `stats_<userid>.txt` manually, plus automatic save on Logout or Exit.
 
 ---
 
@@ -58,25 +70,28 @@ The application provides an interactive menu with the following operations:
 - **Strike Rate**:
   $$\text{Strike Rate} = \frac{\text{Runs}}{\text{Balls Faced}} \times 100$$
 
+- **Bowling Economy Rate**:
+  $$\text{Economy Rate} = \frac{\text{Runs Conceded} \times 6}{\text{Balls Bowled}}$$
+  *Example:* $36\text{ runs conceded} \text{ in } 27\text{ balls } (4.3\text{ overs}) \rightarrow 8.00$
+
 ---
 
 ## ⚠️ Important Considerations & Pitfalls
 
-### 1. Division by Zero (Undefined Average)
-* **Rule**: What to print for a batsman who has **never been out** (`times_out == 0`).
-* **Handling**: In cricket statistics, the batting average for an undefeated batsman is **undefined** (neither $0$ nor $\infty$).
-* **Requirement**: The system must explicitly detect this case and display an indicator (e.g., `Undefined` / `N/A`) without crashing or producing an arithmetic exception.
+### 1. Division by Zero (Undefined Metrics & Leaderboard Filtering)
+* **Batting Average (`times_out == 0`)**: In cricket statistics, the batting average for an undefeated batsman is **undefined** (neither $0$ nor $\infty$). Display `Undefined` without crashing and exclude `times_out == 0` from Top 5 Batting Average rankings.
+* **Strike Rate (`balls_faced == 0`) & Economy Rate (`balls_bowled == 0`)**: Display `N/A` and exclude `balls_bowled == 0` from Top 5 Bowling Economy rankings so pure batsmen do not appear with a false `0.00` economy.
 
-### 2. Integer Division Trap
-* **Pitfall**: Evaluating `runs / times_out` where both operands are integers performs integer division, truncating the fractional part (e.g., `248 / 9` yields `27` instead of `27.56`).
-* **Fix**: Ensure explicit floating-point division (e.g., casting one or both operands to `double` / `float`).
+### 2. Integer Division & Cricket Decimal-Overs Traps
+* **Integer Division Pitfall**: Evaluating `runs / times_out` where both operands are integers truncates the fractional part (`248 / 9` yields `27` instead of `27.56`). Cast operands explicitly to `double`.
+* **Cricket Overs Pitfall**: `4.3` overs means $4$ overs and $3$ balls ($27$ balls = $4.5$ overs), **not** $4.3$ decimal overs. Store `balls_bowled` as an `int`, compute economy via `(runs_conceded * 6.0) / balls_bowled`, and display overs as `balls_bowled / 6` and `balls_bowled % 6`.
 
 ---
 
 ## 🔁 Algorithmic Requirements
 
 - **Recursive Maximum**:
-  Implement a recursive algorithm to find the **highest score over a slice of the array** (divide-and-conquer or recursive linear search).
+  Implement a recursive algorithm (`find_highest_runs_recursive`) to find the **highest score over a slice of the `Player` array**.
 
 ---
 
