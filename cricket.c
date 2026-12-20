@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 #define MAX_PLAYER 100
 #define NAME_LEN 50
@@ -19,7 +20,8 @@ void show_strike_rates(int ids[], char names[][NAME_LEN], int runs[], int times_
 void show_metrics(int ids[], char names[][NAME_LEN], int runs[], int times_out[], int balls_faced[], int player_count, int mode);
 
 void find_player(int search_id, int ids[], int count, int *found_index);
-void find_player_by_name(const char search_name[], char names[][NAME_LEN], int count, int *found_index);
+int contains_ignore_case(const char text[], const char query[]);
+void find_players_by_name(const char search_name[], char names[][NAME_LEN], int count, int matches[], int *match_count);
 void search_player(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int player_count);
 
 void swap_players(int ids[], char names[][NAME_LEN], int innings[], int runs[], int times_out[], int balls_faced[], int i, int j);
@@ -339,15 +341,36 @@ void find_player(int search_id, int ids[], int count, int *found_index)
     }
 }
 
-void find_player_by_name(const char search_name[], char names[][NAME_LEN], int count, int *found_index)
+int contains_ignore_case(const char text[], const char query[])
 {
-    *found_index = -1;
+    char lower_text[NAME_LEN];
+    char lower_query[NAME_LEN];
+    int i;
+
+    for (i = 0; text[i] != '\0' && i < NAME_LEN - 1; i++)
+    {
+        lower_text[i] = (char)tolower((unsigned char)text[i]);
+    }
+    lower_text[i] = '\0';
+
+    for (i = 0; query[i] != '\0' && i < NAME_LEN - 1; i++)
+    {
+        lower_query[i] = (char)tolower((unsigned char)query[i]);
+    }
+    lower_query[i] = '\0';
+
+    return strstr(lower_text, lower_query) != NULL;
+}
+
+void find_players_by_name(const char search_name[], char names[][NAME_LEN], int count, int matches[], int *match_count)
+{
+    *match_count = 0;
     for (int i = 0; i < count; i++)
     {
-        if (strcmp(names[i], search_name) == 0)
+        if (contains_ignore_case(names[i], search_name))
         {
-            *found_index = i;
-            break;
+            matches[*match_count] = i;
+            (*match_count)++;
         }
     }
 }
@@ -365,7 +388,7 @@ void search_player(int ids[], char names[][NAME_LEN], int innings[], int runs[],
 
     printf("\n--- Search by Player ---\n");
     printf("1. Search by Player ID\n");
-    printf("2. Search by Player Name\n");
+    printf("2. Search by Player Name (first, last, or partial)\n");
     printf("Choose option (1-2): ");
 
     if (scanf("%d", &search_mode) != 1)
@@ -386,32 +409,65 @@ void search_player(int ids[], char names[][NAME_LEN], int innings[], int runs[],
             return;
         }
         find_player(search_id, ids, player_count, &found_index);
+
+        if (found_index != -1)
+        {
+            double avg = calculate_average(runs[found_index], times_out[found_index]);
+            double sr = calculate_strike_rate(runs[found_index], balls_faced[found_index]);
+            printf("\n--- Player Found ---\n");
+            display_player_stats(ids[found_index], names[found_index], innings[found_index],
+                                 runs[found_index], times_out[found_index], balls_faced[found_index], avg, sr);
+        }
+        else
+        {
+            printf("Player not found.\n");
+        }
     }
     else if (search_mode == 2)
     {
         char search_name[NAME_LEN];
-        printf("Enter Player Name to search: ");
-        scanf(" %49[^\n]", search_name);
+        int matches[MAX_PLAYER];
+        int match_count = 0;
+
+        printf("Enter Player Name (or part of it): ");
+        if (scanf(" %49[^\n]", search_name) != 1)
+        {
+            clear_input_buffer();
+            printf("Invalid search name.\n");
+            return;
+        }
         clear_input_buffer();
-        find_player_by_name(search_name, names, player_count, &found_index);
+
+        find_players_by_name(search_name, names, player_count, matches, &match_count);
+
+        if (match_count == 0)
+        {
+            printf("No matching players found.\n");
+        }
+        else
+        {
+            if (match_count == 1)
+            {
+                printf("\n--- Player Found ---\n");
+            }
+            else
+            {
+                printf("\n--- Found %d Matching Players ---\n", match_count);
+            }
+
+            for (int k = 0; k < match_count; k++)
+            {
+                int idx = matches[k];
+                double avg = calculate_average(runs[idx], times_out[idx]);
+                double sr = calculate_strike_rate(runs[idx], balls_faced[idx]);
+                display_player_stats(ids[idx], names[idx], innings[idx],
+                                     runs[idx], times_out[idx], balls_faced[idx], avg, sr);
+            }
+        }
     }
     else
     {
         printf("Invalid search option.\n");
-        return;
-    }
-
-    if (found_index != -1)
-    {
-        double avg = calculate_average(runs[found_index], times_out[found_index]);
-        double sr = calculate_strike_rate(runs[found_index], balls_faced[found_index]);
-        printf("\n--- Player Found ---\n");
-        display_player_stats(ids[found_index], names[found_index], innings[found_index],
-                             runs[found_index], times_out[found_index], balls_faced[found_index], avg, sr);
-    }
-    else
-    {
-        printf("Player not found.\n");
     }
 }
 
