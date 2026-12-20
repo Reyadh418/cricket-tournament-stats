@@ -124,7 +124,11 @@ This phase refactors V5's parallel arrays into a unified `Player` struct, adds r
     // In main:
     Player team[MAX_PLAYERS];
     ```
-    *Update all functions to accept `Player` arrays or individual `Player` objects. Note: Adding bowling fields updates the `stats.txt` file format for Save & Load.*
+    *Update all functions to accept `Player` arrays or individual `Player` objects.*
+*   **Updated File Format (`stats.txt`):**
+    *   Write a self-documenting header line at the top of `stats.txt` (`ID|Name|Innings|Runs|TimesOut|BallsFaced|BowlInn|Wickets|RunsConceded|BallsBowled`).
+    *   Update `load_data` to read line-by-line with `fgets` + `sscanf`, skipping the header/blank lines.
+    *   Support V5 backward compatibility: if `sscanf` parses 6 fields instead of 10, load batting stats and default bowling fields to `0`.
 *   **Bowler Statistics & Economy Rate:**
     *   Track `bowling_innings`, `wickets`, `runs_conceded`, and `balls_bowled` (stored as an integer to avoid decimal-over bugs like `4.3` overs = `27` balls).
     *   Compute **Economy Rate**: `(runs_conceded * 6.0) / balls_bowled`.
