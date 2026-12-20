@@ -1,5 +1,5 @@
 *.exe
 diagram.md
-\
+stats.txt
 .clangd
 \.vscode
