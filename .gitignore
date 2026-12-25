@@ -4,3 +4,4 @@ stats.txt
 .clangd
 \.vscode
 exam.c
+*.txt
