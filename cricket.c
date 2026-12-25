@@ -1,9 +1,12 @@
+//===============================================
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <stdint.h>
+//===============================================
 
+//===============================================
 #define MAX_PLAYERS   100
 #define NAME_LEN      50
 #define USER_ID_LEN   32
@@ -12,25 +15,30 @@
 #define PAGE_SIZE     10
 #define USERS_FILE    "users.txt"
 #define HEADER_LINE   "ID|Name|Innings|Runs|TimesOut|BallsFaced|BowlInn|Wickets|RunsConceded|BallsBowled"
-
+//===============================================
 typedef struct
 {
     int id;
     char name[NAME_LEN];
 
+//===============================================
     /* Batting statistics */
     int innings;
     int runs;
     int times_out;
     int balls_faced;
+//===============================================
 
+//===============================================
     /* Bowling statistics */
     int bowling_innings;
     int wickets;
     int runs_conceded;
     int balls_bowled;
+//===============================================
 } Player;
 
+//===============================================
 /* UI & Input helpers */
 void print_banner(void);
 void print_line(int width);
@@ -38,7 +46,9 @@ void clear_input_buffer(void);
 void strip_newline(char *str);
 int read_line_trimmed(char buf[], int size);
 int print_menu(const char user_id[]);
+//===============================================
 
+//===============================================
 /* Authentication & dynamic user file helpers */
 uint32_t hash_password_djb2(const char *str);
 int is_valid_user_id(const char *user_id);
@@ -46,43 +56,57 @@ int user_exists(const char *users_file, const char *user_id);
 int register_user(const char *users_file, char out_user_id[]);
 int login_user(const char *users_file, char out_user_id[]);
 int auth_portal(const char *users_file, char out_user_id[]);
+//===============================================
 
+//===============================================
 /* Metrics & role helpers */
 double calculate_average(Player p);
 double calculate_strike_rate(Player p);
 double calculate_economy_rate(Player p);
 const char *get_player_role(Player p);
 void format_metric(double val, const char *na_label, char out[], size_t out_size);
+//===============================================
 
+//===============================================
 /* Core player operations */
 void display_player_card(Player p);
 void add_player(Player team[], int *count);
 void show_batting_metrics(const Player team[], int count);
 void show_bowling_metrics(const Player team[], int count);
 void show_paginated_roster(const Player team[], int count);
+//===============================================
 
-/* Search (exact ID for duplicate check, partial multi-match sorted by ID asc) */
+//===============================================
+/* Search: (exact ID for duplicate check, partial multi-match sorted by ID asc) */
 void find_player(int search_id, const Player team[], int count, int *found_index);
 void find_players_by_id(const char search_id_str[], const Player team[], int count, int matches[], int *match_count);
 int contains_ignore_case(const char text[], const char query[]);
 void find_players_by_name(const char search_name[], const Player team[], int count, int matches[], int *match_count);
 void display_search_results(const Player team[], const int matches[], int match_count);
 void search_player(const Player team[], int count);
+//===============================================
 
+//===============================================
 /* Leaderboards */
 int is_eligible(Player p, int mode);
 double metric_value(Player p, int mode);
 void show_top_five(const Player team[], int count);
+//===============================================
 
+//===============================================
 /* Recursion */
 int find_highest_runs_recursive(const Player team[], int index, int count);
 void show_highest_score(const Player team[], int count);
+//===============================================
 
+//===============================================
 /* File I/O */
 void save_data(const char *user_file, const Player team[], int count);
 void load_data(const char *user_file, Player team[], int *count);
 void init_or_load_user_file(const char *user_file, Player team[], int *count);
 void save_load_menu(const char *user_file, Player team[], int *count);
+//===============================================
+
 
 int main(void)
 {
@@ -155,7 +179,7 @@ int main(void)
     return 0;
 }
 
-/* ==================== UI & Input Helpers ==================== */
+//==================== UI & Input Helpers ==================== 
 
 void print_banner(void)
 {
@@ -229,7 +253,7 @@ int print_menu(const char user_id[])
     return choice;
 }
 
-/* ==================== Authentication Subsystem ==================== */
+//==================== Authentication Subsystem ====================
 
 uint32_t hash_password_djb2(const char *str)
 {
@@ -439,7 +463,7 @@ int auth_portal(const char *users_file, char out_user_id[])
     }
 }
 
-/* ==================== Metrics & Role Helpers ==================== */
+//==================== Metrics & Role Helpers ====================
 
 double calculate_average(Player p)
 {
@@ -497,7 +521,7 @@ void format_metric(double val, const char *na_label, char out[], size_t out_size
     }
 }
 
-/* ==================== Core Player Operations ==================== */
+//==================== Core Player Operations ====================
 
 void display_player_card(Player p)
 {
@@ -845,7 +869,7 @@ void show_paginated_roster(const Player team[], int count)
     }
 }
 
-/* ==================== Search Subsystem ==================== */
+//==================== Search Subsystem ====================
 
 void find_player(int search_id, const Player team[], int count, int *found_index)
 {
@@ -924,7 +948,7 @@ void display_search_results(const Player team[], const int matches[], int match_
         sorted_matches[i] = matches[i];
     }
 
-    /* Sort matched indices by Player ID ascending (small to big) */
+// Sort matched indices by Player ID ascending (small to big)
     for (int i = 0; i < match_count - 1; i++)
     {
         for (int j = 0; j < match_count - 1 - i; j++)
@@ -1036,7 +1060,7 @@ void search_player(const Player team[], int count)
     }
 }
 
-/* ==================== Leaderboards Subsystem ==================== */
+//==================== Leaderboards Subsystem ====================
 
 int is_eligible(Player p, int mode)
 {
@@ -1150,7 +1174,7 @@ void show_top_five(const Player team[], int count)
     print_line(54);
 }
 
-/* ==================== Recursion Subsystem ==================== */
+//==================== Recursion Subsystem ====================
 
 int find_highest_runs_recursive(const Player team[], int index, int count)
 {
@@ -1189,7 +1213,7 @@ void show_highest_score(const Player team[], int count)
     print_line(50);
 }
 
-/* ==================== File I/O Subsystem ==================== */
+//==================== File I/O Subsystem ====================
 
 void save_data(const char *user_file, const Player team[], int count)
 {
