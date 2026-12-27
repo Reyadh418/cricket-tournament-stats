@@ -1,10 +1,10 @@
-//===============================================
+//===============================================                               
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
 #include <stdint.h>
-//===============================================
+//===============================================                               
 
 //===============================================
 #define MAX_PLAYERS   100
@@ -184,7 +184,7 @@ int main(void)
 void print_banner(void)
 {
     printf("==========================================================================\n");
-    printf("           CRICKET TOURNAMENT STATISTICS TRACKER (Version 6)              \n");
+    printf("           CRICKET TOURNAMENT STATISTICS TRACKER                          \n");
     printf("==========================================================================\n");
 }
 
@@ -253,7 +253,7 @@ int print_menu(const char user_id[])
     return choice;
 }
 
-//==================== Authentication Subsystem ====================
+//==================== Authentication Subsystem ====================(For Mahmudul: Ei part baad de. EIta ami dekhtasi, tui bujhbi na, sure😪)
 
 uint32_t hash_password_djb2(const char *str)
 {
@@ -463,7 +463,7 @@ int auth_portal(const char *users_file, char out_user_id[])
     }
 }
 
-//==================== Metrics & Role Helpers ====================
+//==================== Metrics & Role Helpers ==================== (For Mahmudul: Eidi tor kaj. Purata tui korbi.)
 
 double calculate_average(Player p)
 {
@@ -521,8 +521,7 @@ void format_metric(double val, const char *na_label, char out[], size_t out_size
     }
 }
 
-//==================== Core Player Operations ====================
-
+//==================== Core Player Operations ==================== (For Mahmudul: Ami ager version korechilam. New version tui korbi.)
 void display_player_card(Player p)
 {
     char avg_str[16], sr_str[16], econ_str[16], overs_str[16];
@@ -1174,7 +1173,7 @@ void show_top_five(const Player team[], int count)
     print_line(54);
 }
 
-//==================== Recursion Subsystem ====================
+//==================== Recursion Subsystem ==================== (For Mahmudul: Eidi tor kaj. Purata tui korbi.)
 
 int find_highest_runs_recursive(const Player team[], int index, int count)
 {
