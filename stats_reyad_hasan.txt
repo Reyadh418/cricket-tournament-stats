@@ -1,0 +1,52 @@
+ID|Name|Innings|Runs|TimesOut|BallsFaced|BowlInn|Wickets|RunsConceded|BallsBowled
+101|Md Mahmudullah|11|244|8|112|4|3|23|24
+102|Tanvir Ahmed|12|318|9|168|0|0|0|0
+103|Rakibul Islam|14|412|11|245|2|1|22|12
+104|Md Farhan Karim|10|195|8|134|8|11|128|108
+105|Sajid Hasan|9|276|6|152|0|0|0|0
+106|Mehedi Hossain|13|224|10|165|12|16|194|186
+107|Md Ashikur Rahman|11|88|7|79|11|19|168|162
+108|Naimul Haque|15|486|12|298|0|0|0|0
+109|Shafiqul Alam|8|142|6|98|7|8|94|78
+110|Imran Chowdhury|12|289|10|184|5|4|63|48
+111|Md Jubayer Hossain|7|42|4|48|10|14|149|132
+112|Ariful Islam|13|354|11|210|3|2|31|24
+113|Kawsar Mahmud|10|215|7|148|9|9|134|114
+114|Md Tariqul Islam|6|31|5|39|11|17|156|144
+115|Saiful Bari|11|267|9|171|0|0|0|0
+116|Rafsan Jani|14|398|10|226|6|5|78|60
+117|Md Nahiduzzaman|5|19|2|26|9|12|118|108
+118|Zahinul Kabir|12|332|11|219|1|0|10|6
+119|Kamrul Hasan|9|164|7|118|8|10|112|96
+120|Md Fahim Shahriar|13|375|9|204|4|3|44|36
+121|Sabbir Hossain|11|248|8|156|7|7|89|72
+122|Mahfuzur Rahman|4|14|3|21|12|18|174|168
+123|Md Jahidul Islam|10|284|9|188|0|0|0|0
+124|Rezaul Karim|12|192|8|140|10|13|142|126
+125|Nafis Uddin|8|176|5|114|0|0|0|0
+126|Md Hasibul Islam|11|208|9|149|9|11|121|102
+127|Touhidul Haque|14|441|12|272|0|0|0|0
+128|Shamim Reza|6|38|4|44|10|15|138|120
+129|Md Rasel Mia|9|118|6|94|8|9|104|90
+130|Sadman Sakib|12|305|10|196|2|1|21|18
+131|Anisur Rahman|13|256|9|178|11|14|166|150
+132|Md Rifat Hossain|8|152|7|105|5|4|68|54
+133|Jasim Uddin|3|11|1|16|9|11|122|114
+134|Shahriar Kabir|15|469|13|288|0|0|0|0
+135|Md Moniruzzaman|10|181|8|132|8|8|98|84
+136|Moshiur Karim|7|94|5|81|7|10|87|78
+137|Md Shohanur Rahman|11|296|8|179|3|2|38|30
+138|Delwar Hossain|5|24|3|31|11|16|151|138
+139|Faisal Ahmed|12|344|9|201|0|0|0|0
+140|Md Sohel Rana|14|271|11|192|10|12|146|126
+141|Badrul Alam|9|163|6|119|6|6|74|66
+142|Md Samiul Haque|4|22|2|27|8|9|96|90
+143|Rashedul Islam|11|238|10|164|4|3|51|42
+144|Omar Farooq|13|389|10|224|1|1|11|12
+145|Md Mizanur Rahman|6|47|5|53|12|20|162|156
+146|Ziaul Haque|10|229|7|155|7|7|84|72
+147|Md Rayhan Uddin|12|314|11|198|0|0|0|0
+148|Nazmul Hasan|8|136|6|102|9|13|119|108
+149|Md Asif Iqbal|11|262|8|169|5|4|59|48
+150|Samiur Rahman|3|17|0|14|7|8|81|72
+151|Md Limon Hossain|13|368|10|215|2|0|19|18
